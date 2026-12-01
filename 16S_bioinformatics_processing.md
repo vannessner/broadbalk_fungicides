@@ -2,24 +2,6 @@
 
 ## 1. Processing of 16S rRNA gene dataset from raw data
 
-### In Qiime2
-
-#### Request a node on the HPC (Rothamsted rothhpc4)
-
-```bash
-srun -p standard -t 7-00:00:00 --qos=medium --mem=350G --cpus-per-task=30 \
-  --mail-type=END,FAIL --mail-user=your.name@rothamsted.ac.uk --pty bash -i
-
-# Load Qiime2 (module version, no conda environment needed)
-module load QIIME2
-qiime info
-
-# Set a temporary directory
-export TMPDIR=/path/to/Qiime2_temp
-```
-
-> **Note:** the taxonomy step (vsearch) needs a lot of memory. It failed with less than 350 GB for this dataset.
-
 ### Import fastq files in Qiime2
 
 ```bash
