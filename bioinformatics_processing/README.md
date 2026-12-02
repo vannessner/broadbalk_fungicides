@@ -5,35 +5,33 @@ Using the Broadbalk Long-Term Experiment at Rothamsted Research (UK), microbial 
 
 ## 1. Processing of 16S rRNA gene dataset from raw data
 
-### Import fastq files in Qiime2
+### Import fastq files in Qiime2 as single-end using the "clean"data" provided by NOVOGENE
 
 ```bash
 qiime tools import \
-  --type 'SampleData[PairedEndSequencesWithQuality]' \
-  --input-path renamed_raw \
+  --type   SampleData[SequencesWithQuality] \
+  --input-path renamed \
   --input-format CasavaOneEightSingleLanePerSampleDirFmt \
-  --output-path demux-paired-end.qza
+  --output-path demux-single-end.qza
 ```
 
-### Visualize and verify sequence quality (total number of sequences = X). Open qzv file on Qiime2View online
+### Visualize and verify sequence quality, Open qzv file on Qiime2View online
 
 ```bash
 qiime demux summarize \
-  --i-data demux-paired-end.qza \
-  --o-visualization demux-paired-end.qzv
+  --i-data demux-single-end.qza \
+  --o-visualization demux-single-end.qzv
 ```
 
-### Denoise with DADA2 (paired-end)
+### Denoise with DADA2
 
-Trim and truncation values were chosen after inspecting the quality plots in `demux-paired-end.qzv`.
+Trim and truncation values were chosen after inspecting the quality plots in `demux-single-end.qzv`.
 
 ```bash
-qiime dada2 denoise-paired \
-  --i-demultiplexed-seqs demux-paired-end.qza \
-  --p-trim-left-f 2 \
-  --p-trim-left-r 2 \
-  --p-trunc-len-f 240 \
-  --p-trunc-len-r 240 \
+qiime dada2 denoise-single \
+  --i-demultiplexed-seqs demux-single-end.qza \
+  --p-trunc-len 0 \
+  --p-trim-left 2 \
   --o-representative-sequences rep-seqs.qza \
   --o-table table.qza \
   --o-denoising-stats stats.qza \
@@ -58,35 +56,11 @@ qiime metadata tabulate \
   --o-visualization stats.qzv
 ```
 
-### Remove features with a total frequency below 10 (total number of features before = X; after = X)
-
-```bash
-qiime feature-table filter-features \
-  --i-table table.qza \
-  --p-min-frequency 10 \
-  --o-filtered-table filtered-table.qza
-
-qiime feature-table summarize \
-  --i-table filtered-table.qza \
-  --o-visualization filtered-table.qzv \
-  --m-sample-metadata-file metadata.txt
-```
-
-### Filter representative sequences to match the filtered table
-
-```bash
-qiime feature-table filter-seqs \
-  --i-data rep-seqs.qza \
-  --i-table filtered-table.qza \
-  --o-filtered-data filtered-seqs.qza \
-  --verbose
-```
-
 ### Assign taxonomy (SILVA 138, vsearch consensus classifier)
 
 ```bash
 qiime feature-classifier classify-consensus-vsearch \
-  --i-query filtered-seqs.qza \
+  --i-query rep-seqs.qza \
   --i-reference-reads Silva_138_Prokaryota_modified_ASVs.qza \
   --i-reference-taxonomy Silva_138_Prokaryota_modified_taxonomy.qza \
   --o-classification taxonomy.qza \
@@ -99,7 +73,7 @@ qiime feature-classifier classify-consensus-vsearch \
 
 ```bash
 qiime taxa barplot \
-  --i-table filtered-table.qza \
+  --i-table table.qza \
   --i-taxonomy taxonomy.qza \
   --m-metadata-file metadata.txt \
   --o-visualization taxa-bar-plots.qzv
@@ -109,7 +83,7 @@ qiime taxa barplot \
 
 ```bash
 qiime phylogeny align-to-tree-mafft-fasttree \
-  --i-sequences filtered-seqs.qza \
+  --i-sequences rep-seqs.qza \
   --o-alignment aligned-rep-seqs.qza \
   --o-masked-alignment masked-aligned-rep-seqs.qza \
   --o-tree unrooted-tree.qza \
@@ -133,7 +107,7 @@ qiime tools export \
 
 # ASV abundance table (filtered table)
 qiime tools export \
-  --input-path filtered-table.qza \
+  --input-path table.qza \
   --output-path phyloseq
 
 # Convert biom to tsv
@@ -147,39 +121,37 @@ biom convert \
 >
 > ## 2. Processing of ITS dataset from raw data
 
-### Import fastq files in Qiime2
+### Import fastq files in Qiime2 as single-end using the "clean"data" provided by NOVOGENE
 
 ```bash
 qiime tools import \
-  --type 'SampleData[PairedEndSequencesWithQuality]' \
-  --input-path renamed_raw_ITS \
+  --type   SampleData[SequencesWithQuality] \
+  --input-path renamed \
   --input-format CasavaOneEightSingleLanePerSampleDirFmt \
-  --output-path ITS-demux-paired-end.qza
+  --output-path demux-single-end.qza
 ```
 
-### Visualize and verify sequence quality (total number of sequences = X). Open qzv file on Qiime2View online
+### Visualize and verify sequence quality. Open qzv file on Qiime2View online
 
 ```bash
 qiime demux summarize \
-  --i-data ITS-demux-paired-end.qza \
-  --o-visualization ITS-demux-paired-end.qzv
+  --i-data ITS-demux-single-end.qza \
+  --o-visualization ITS-demux-single-end.qzv
 ```
 
 ### Denoise with DADA2 (paired-end)
 
-Trim and truncation values should be chosen after inspecting the quality plots in `ITS-demux-paired-end.qzv`. ITS amplicons vary in length, so truncation is set to 0 (no truncation) here.
+Trim and truncation values should be chosen after inspecting the quality plots in `ITS-demux-single-end.qzv`. 
 
 ```bash
-qiime dada2 denoise-paired \
-  --i-demultiplexed-seqs ITS-demux-paired-end.qza \
-  --p-trim-left-f 2 \
-  --p-trim-left-r 2 \
-  --p-trunc-len-f 0 \
-  --p-trunc-len-r 0 \
-  --o-representative-sequences ITS-rep-seqs.qza \
-  --o-table ITS-table.qza \
-  --o-denoising-stats ITS-stats.qza \
-  --p-n-threads 30 \
+qiime dada2 denoise-single \
+  --i-demultiplexed-seqs demux-single-end.qza \
+  --p-trunc-len 0 \
+  --p-trim-left 2 \
+  --o-representative-sequences rep-seqs.qza \
+  --o-table table.qza \
+  --o-denoising-stats stats.qza \
+  --p-n-threads 32 \
   --verbose
 ```
 
@@ -200,35 +172,11 @@ qiime metadata tabulate \
   --o-visualization ITS-stats.qzv
 ```
 
-### Remove features with a total frequency below 10 (total number of features before = X; after = X)
-
-```bash
-qiime feature-table filter-features \
-  --i-table ITS-table.qza \
-  --p-min-frequency 10 \
-  --o-filtered-table ITS-filtered-table.qza
-
-qiime feature-table summarize \
-  --i-table ITS-filtered-table.qza \
-  --o-visualization ITS-filtered-table.qzv \
-  --m-sample-metadata-file metadata.txt
-```
-
-### Filter representative sequences to match the filtered table
-
-```bash
-qiime feature-table filter-seqs \
-  --i-data ITS-rep-seqs.qza \
-  --i-table ITS-filtered-table.qza \
-  --o-filtered-data ITS-filtered-seqs.qza \
-  --verbose
-```
-
 ### Assign taxonomy (UNITE, vsearch consensus classifier)
 
 ```bash
 qiime feature-classifier classify-consensus-vsearch \
-  --i-query ITS-filtered-seqs.qza \
+  --i-query ITS-rep-seqs.qza \
   --i-reference-reads dynamic_all_fasta_02.02.2019.qza \
   --i-reference-taxonomy dynamic_all_tax_02.02.2019.qza \
   --o-classification ITS-taxonomy.qza \
@@ -241,7 +189,7 @@ qiime feature-classifier classify-consensus-vsearch \
 
 ```bash
 qiime taxa barplot \
-  --i-table ITS-filtered-table.qza \
+  --i-table ITS-table.qza \
   --i-taxonomy ITS-taxonomy.qza \
   --m-metadata-file metadata.txt \
   --o-visualization ITS-taxa-bar-plots.qzv
@@ -251,7 +199,7 @@ qiime taxa barplot \
 
 ```bash
 qiime phylogeny align-to-tree-mafft-fasttree \
-  --i-sequences ITS-filtered-seqs.qza \
+  --i-sequences ITS-rep-seqs.qza \
   --o-alignment ITS-aligned-rep-seqs.qza \
   --o-masked-alignment ITS-masked-aligned-rep-seqs.qza \
   --o-tree ITS-unrooted-tree.qza \
@@ -275,7 +223,7 @@ qiime tools export \
 
 # ASV abundance table (filtered table)
 qiime tools export \
-  --input-path ITS-filtered-table.qza \
+  --input-path ITS-table.qza \
   --output-path phyloseq_ITS
 
 # Convert biom to tsv
