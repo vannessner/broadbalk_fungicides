@@ -151,7 +151,7 @@ qiime dada2 denoise-single \
   --o-representative-sequences rep-seqs.qza \
   --o-table table.qza \
   --o-denoising-stats stats.qza \
-  --p-n-threads 32 \
+  --p-n-threads 30 \
   --verbose
 ```
 
