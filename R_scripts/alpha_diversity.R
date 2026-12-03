@@ -206,7 +206,7 @@ print(figure_alpha_bac)
 ggsave("bacterial_alpha_diversity.svg", plot = figure_alpha_bac,
        width = 7, height = 10, dpi = 300)
 
-
+# this figure will be used later for Figure 1.
 
 ###############################################################################
 # Alpha diversity analysis - Broadbalk fungal (ITS) data
@@ -415,3 +415,5 @@ figure_alpha_fun <- wrap_plots(fig_shannon_fun, fig_chao1_fun, ncol = 2) +
 print(figure_alpha_fun)
 ggsave("fungal_alpha_diversity.svg", plot = figure_alpha_fun,
        width = 7, height = 10, dpi = 300)
+
+# this figure will be used later for Figure 1.
