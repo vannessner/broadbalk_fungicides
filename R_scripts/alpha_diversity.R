@@ -13,7 +13,7 @@
 #           comparison between compartments in the same plot)
 #   Part 3  Figures
 ###############################################################################
-````r
+
 # ---- Libraries ---------------------------------------------------------------
 library(phyloseq)
 library(microbiome)
@@ -22,7 +22,7 @@ library(ggplot2)
 library(ggpubr)
 library(rstatix)     # wilcox_test(), adjust_pvalue(), add_significance()
 library(patchwork)
-````
+
 # ---- Settings ----------------------------------------------------------------
 # Set your working directory (or open the project from the repo root)
 # setwd("path/to/alpha_diversity")
