@@ -200,8 +200,7 @@ fig_chao1_bac   <- plot_alpha_combined(alpha_merged_bac_all, "chao1",
 # Combine and save
 figure_alpha_bac <- wrap_plots(fig_shannon_bac, fig_chao1_bac, ncol = 2) +
   plot_layout(guides = "collect") +
-  plot_annotation(tag_levels = list(c("B", "C"))) &
-  theme(legend.position = "right")
+  plot_annotation(tag_levels = list(c("C", "D")))
 
 print(figure_alpha_bac)
 ggsave("bacterial_alpha_diversity.svg", plot = figure_alpha_bac,
