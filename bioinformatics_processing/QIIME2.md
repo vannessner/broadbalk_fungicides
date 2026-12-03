@@ -105,7 +105,7 @@ qiime tools export \
   --input-path rooted-tree.qza \
   --output-path phyloseq
 
-# ASV abundance table (filtered table)
+# ASV abundance table
 qiime tools export \
   --input-path table.qza \
   --output-path phyloseq
@@ -221,7 +221,7 @@ qiime tools export \
   --input-path ITS-rooted-tree.qza \
   --output-path phyloseq_ITS
 
-# ASV abundance table (filtered table)
+# ASV abundance table
 qiime tools export \
   --input-path ITS-table.qza \
   --output-path phyloseq_ITS
