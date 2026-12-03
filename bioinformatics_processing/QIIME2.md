@@ -49,7 +49,7 @@ qiime feature-table tabulate-seqs \
 qiime feature-table summarize \
   --i-table table.qza \
   --o-visualization table.qzv \
-  --m-sample-metadata-file metadata.txt
+  --m-sample-metadata-file metadata.tsv
 
 qiime metadata tabulate \
   --m-input-file stats.qza \
@@ -75,7 +75,7 @@ qiime feature-classifier classify-consensus-vsearch \
 qiime taxa barplot \
   --i-table table.qza \
   --i-taxonomy taxonomy.qza \
-  --m-metadata-file metadata.txt \
+  --m-metadata-file metadata.tsv \
   --o-visualization taxa-bar-plots.qzv
 ```
 
@@ -165,7 +165,7 @@ qiime feature-table tabulate-seqs \
 qiime feature-table summarize \
   --i-table ITS-table.qza \
   --o-visualization ITS-table.qzv \
-  --m-sample-metadata-file metadata.txt
+  --m-sample-metadata-file metadata.tsv
 
 qiime metadata tabulate \
   --m-input-file ITS-stats.qza \
@@ -191,7 +191,7 @@ qiime feature-classifier classify-consensus-vsearch \
 qiime taxa barplot \
   --i-table ITS-table.qza \
   --i-taxonomy ITS-taxonomy.qza \
-  --m-metadata-file metadata.txt \
+  --m-metadata-file metadata.tsv \
   --o-visualization ITS-taxa-bar-plots.qzv
 ```
 
