@@ -51,7 +51,7 @@ fun <- readRDS("broadbalk_its2.rds")
 
 ## Requirements
 
-- R version [x.x.x]
+- R version [4.4.2]
 - R packages: `phyloseq`, `DESeq2`, `vegan`, `rncl`, `ggplot2`, `ggpubr`, `patchwork`, `cowplot`, `svglite`
 
 ## Input data
@@ -83,8 +83,8 @@ Raw sequence data are available at [repository / accession number].
 
 ## Citation
 
-[Authors (year). Title. Journal. DOI]
+[Kavamura, V.N. et al. 2026. Title. Journal. DOI]
 
 ## Contact
 
-Vanessa Nessner, [email]
+Vanessa Nessner Kavamura, [vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk]
