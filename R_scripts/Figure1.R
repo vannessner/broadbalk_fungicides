@@ -1,5 +1,5 @@
 ###############################################################################
-# Figure 1 - Broadbalk: beta and alpha diversity (bacteria and fungi)
+# Figure 1 - Broadbalk: Alpha diversity and beta diversity (bacteria and fungi)
 #
 # Combines the individual panels into a single multi-panel figure and exports
 # the plot legends as separate SVG files.
@@ -7,13 +7,12 @@
 # Inputs (ggplot objects created by the upstream scripts, which must be run
 # first in the same R session):
 #
-#   From beta_diversity.R
-#     sub1_s1_s6_plot       Beta diversity ordination, bacteria (16S)
-#     sub1_s1_s6_plot_its   Beta diversity ordination, fungi (ITS)
-#
 #   From alpha_diversity.R
 #     figure_alpha_bac      Alpha diversity, bacteria (16S)
 #     figure_alpha_fun      Alpha diversity, fungi (ITS)
+#   From beta_diversity.R
+#     sub1_s1_s6_plot       Beta diversity ordination, bacteria (16S)
+#     sub1_s1_s6_plot_its   Beta diversity ordination, fungi (ITS)
 #
 # Outputs (written to the working directory):
 #   beta_alpha_div_combined.svg   Combined figure (panels A-D, no legends)
@@ -23,7 +22,7 @@
 # Usage:
 #   source("beta_diversity.R")
 #   source("alpha_diversity.R")
-#   source("figure1_broadbalk.R")
+#   source("Figure1.R")
 ###############################################################################
 
 
