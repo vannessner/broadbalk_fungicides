@@ -1,0 +1,33 @@
+sampleID	niche	fungicide	nitrogen	fungicide_nitrogen	niche_fungicide_N	niche_fungicide	section	fungicides	plot	niche_fungicide_plot	strip	treatment	P_history	K_history	Mg_history
+BSs1p10A	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	10	bulk_soil_F_10	10	192 kgN	never	no	no
+BSs1p10B	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	10	bulk_soil_F_10	10	192 kgN	never	no	no
+BSs1p10C	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	10	bulk_soil_F_10	10	192 kgN	never	no	no
+BSs1p10D	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	10	bulk_soil_F_10	10	192 kgN	never	no	no
+BSs1p9A	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	9	bulk_soil_F_9	9	192 kgN P K Mg	yes	yes	yes
+BSs1p9B	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	9	bulk_soil_F_9	9	192 kgN P K Mg	yes	yes	yes
+BSs1p9C	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	9	bulk_soil_F_9	9	192 kgN P K Mg	yes	yes	yes
+BSs1p9D	bulk_soil	F	N	F_N	bulk_soil_F_N	bulk_soil_F	1	F	9	bulk_soil_F_9	9	192 kgN P K Mg	yes	yes	yes
+BSs6p10A	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	10	bulk_soil_noF_10	10	192 kgN	never	no	no
+BSs6p10B	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	10	bulk_soil_noF_10	10	192 kgN	never	no	no
+BSs6p10C	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	10	bulk_soil_noF_10	10	192 kgN	never	no	no
+BSs6p10D	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	10	bulk_soil_noF_10	10	192 kgN	never	no	no
+BSs6p9A	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	9	bulk_soil_noF_9	9	192 kgN P K Mg	yes	yes	yes
+BSs6p9B	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	9	bulk_soil_noF_9	9	192 kgN P K Mg	yes	yes	yes
+BSs6p9C	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	9	bulk_soil_noF_9	9	192 kgN P K Mg	yes	yes	yes
+BSs6p9D	bulk_soil	noF	N	noF_N	bulk_soil_noF_N	bulk_soil_noF	6	noF	9	bulk_soil_noF_9	9	192 kgN P K Mg	yes	yes	yes
+RHs1p10A	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	10	rhizosphere_F_10	10	192 kgN	never	no	no
+RHs1p10B	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	10	rhizosphere_F_10	10	192 kgN	never	no	no
+RHs1p10C	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	10	rhizosphere_F_10	10	192 kgN	never	no	no
+RHs1p10D	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	10	rhizosphere_F_10	10	192 kgN	never	no	no
+RHs1p9A	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	9	rhizosphere_F_9	9	192 kgN P K Mg	yes	yes	yes
+RHs1p9B	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	9	rhizosphere_F_9	9	192 kgN P K Mg	yes	yes	yes
+RHs1p9C	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	9	rhizosphere_F_9	9	192 kgN P K Mg	yes	yes	yes
+RHs1p9D	rhizosphere	F	N	F_N	rhizosphere_F_N	rhizosphere_F	1	F	9	rhizosphere_F_9	9	192 kgN P K Mg	yes	yes	yes
+RHs6p10A	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	10	rhizosphere_noF_10	10	192 kgN	never	no	no
+RHs6p10B	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	10	rhizosphere_noF_10	10	192 kgN	never	no	no
+RHs6p10C	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	10	rhizosphere_noF_10	10	192 kgN	never	no	no
+RHs6p10D	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	10	rhizosphere_noF_10	10	192 kgN	never	no	no
+RHs6p9A	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	9	rhizosphere_noF_9	9	192 kgN P K Mg	yes	yes	yes
+RHs6p9B	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	9	rhizosphere_noF_9	9	192 kgN P K Mg	yes	yes	yes
+RHs6p9C	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	9	rhizosphere_noF_9	9	192 kgN P K Mg	yes	yes	yes
+RHs6p9D	rhizosphere	noF	N	noF_N	rhizosphere_noF_N	rhizosphere_noF	6	noF	9	rhizosphere_noF_9	9	192 kgN P K Mg	yes	yes	yes
