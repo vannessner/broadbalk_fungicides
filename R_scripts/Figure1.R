@@ -1,5 +1,5 @@
 ###############################################################################
-# Figure 1 - Broadbalk: Alpha diversity and beta diversity (bacteria and fungi)
+# Figure 1 - Broadbalk: beta and alpha diversity (bacteria and fungi)
 #
 # Combines the individual panels into a single multi-panel figure and exports
 # the plot legends as separate SVG files.
@@ -7,12 +7,13 @@
 # Inputs (ggplot objects created by the upstream scripts, which must be run
 # first in the same R session):
 #
-#   From alpha_diversity.R
-#     figure_alpha_bac      Alpha diversity, bacteria (16S)
-#     figure_alpha_fun      Alpha diversity, fungi (ITS)
 #   From beta_diversity.R
 #     sub1_s1_s6_plot       Beta diversity ordination, bacteria (16S)
 #     sub1_s1_s6_plot_its   Beta diversity ordination, fungi (ITS)
+#
+#   From alpha_diversity.R
+#     figure_alpha_bac      Alpha diversity, bacteria (16S)
+#     figure_alpha_fun      Alpha diversity, fungi (ITS)
 #
 # Outputs (written to the working directory):
 #   beta_alpha_div_combined.svg   Combined figure (panels A-D, no legends)
@@ -66,13 +67,17 @@ alpha_col <- (p_alpha_bac + no_legend) / (p_alpha_fun + no_legend)
 
 
 # ---- Combine panels ----------------------------------------------------------
+# Extract the beta diversity legend (panels A and B) and place it in the gap
+# between the beta and alpha columns
+legend_beta <- cowplot::get_legend(p_beta_bac)
+
 final_plot <- wrap_plots(
   beta_col,
-  plot_spacer(),   # gap between beta and alpha columns
+  wrap_elements(full = legend_beta),   # legend for panels A and B
   alpha_col,
-  plot_spacer(),   # empty space on the right
+  plot_spacer(),                       # empty space on the right
   ncol   = 4,
-  widths = c(0.6, 0.25, 0.75, 0.6)
+  widths = c(0.6, 0.3, 0.75, 0.6)
 ) +
   plot_annotation(tag_levels = "A")
 
