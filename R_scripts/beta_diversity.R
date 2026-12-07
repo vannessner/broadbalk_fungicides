@@ -34,8 +34,8 @@
 
 
 # ---- Settings ----------------------------------------------------------------
-input_dir  <- "path/to/input"    # folder containing the input files
-output_dir <- "path/to/output"   # folder for results (created if missing)
+input_dir  <- "data"    # folder containing the input files
+output_dir <- "data"   # folder for results (created if missing)
 
 set.seed(123)                    # for reproducible permutation tests
 
