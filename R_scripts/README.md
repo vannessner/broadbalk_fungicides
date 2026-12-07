@@ -12,9 +12,9 @@ Run the scripts in this order. Each depends on objects or files created by the o
 |---|---|---|
 | `beta_diversity.R` | Builds the phyloseq objects, filters taxa, normalises counts, then runs Bray-Curtis PCoA, PERMANOVA and dispersion tests | `.rds` files (below), PCoA plots |
 | `alpha_diversity.R` | Calculates alpha diversity from the filtered, un-normalised objects and plots the results | `figure_alpha_bac`, `figure_alpha_fun` |
-| `figure1_broadbalk.R` | Combines the beta and alpha diversity plots into Figure 1 | `beta_alpha_div_combined.svg`, `legendp1.svg`, `legendp2.svg` |
+| `Figure1.R` | Combines the beta and alpha diversity plots into Figure 1 | `beta_alpha_div_combined.svg`, `legendp1.svg`, `legendp2.svg` |
 
-`figure1_broadbalk.R` uses plot objects held in the R session, so run the first two scripts in the same session (or `source()` them) before running it.
+`Figure1.R` uses plot objects held in the R session, so run the first two scripts in the same session (or `source()` them) before running it.
 
 ### R data objects (`.rds`)
 
