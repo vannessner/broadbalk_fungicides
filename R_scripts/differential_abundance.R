@@ -40,8 +40,6 @@ dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 in_path  <- function(f) file.path(input_dir, f)
 out_path <- function(f) file.path(output_dir, f)
 
-tax_ranks <- c("Genus", "Family", "Order", "Class", "Phylum")
-
 
 # ---- Helper functions --------------------------------------------------------
 
@@ -54,7 +52,7 @@ subset_study_samples <- function(ps) {
 # DESeq2 comparison F vs noF within one niche ("rhizosphere" or "bulk_soil").
 # Writes the full and the significant results to CSV and returns the full table.
 run_deseq_fungicide <- function(ps, niche_value, label) {
-
+  
   # Keep one niche; set noF as the reference level
   ps_niche <- prune_samples(sample_data(ps)$niche %in% niche_value, ps)
   sample_data(ps_niche)$fungicide <- droplevels(
@@ -63,29 +61,29 @@ run_deseq_fungicide <- function(ps, niche_value, label) {
   message(label, ": ", paste(names(table(sample_data(ps_niche)$fungicide)),
                              table(sample_data(ps_niche)$fungicide),
                              sep = " = ", collapse = ", "))
-
+  
   # Remove rare ASVs
   ps_niche <- prune_taxa(taxa_sums(ps_niche) > 10, ps_niche)
-
+  
   # DESeq2 (Wald test)
   dds <- phyloseq_to_deseq2(ps_niche, ~ fungicide)
   dds <- DESeq(dds, test = "Wald", fitType = "parametric")
-
+  
   res <- results(dds,
                  contrast    = c("fungicide", "F", "noF"),
                  alpha       = padj_cutoff,
                  cooksCutoff = FALSE)
-
+  
   # Add taxonomy
   tax    <- as.data.frame(tax_table(ps_niche))
   res_df <- cbind(as.data.frame(res), tax[rownames(res), , drop = FALSE])
-
+  
   sig_df <- res_df %>% filter(padj < padj_cutoff)
   message(label, ": ", nrow(sig_df), " ASVs with adjusted p < ", padj_cutoff)
-
+  
   write.csv(res_df, out_path(paste0("DESeq2_F_vs_noF_", label, ".csv")))
   write.csv(sig_df, out_path(paste0("DESeq2_significant_F_vs_noF_", label, ".csv")))
-
+  
   res_df
 }
 
@@ -98,6 +96,7 @@ clean_rank <- function(x) {
 
 # Add an ASV column and the lowest available taxonomic rank (TaxonLabel)
 label_taxa <- function(res) {
+  tax_ranks <- c("Genus", "Family", "Order", "Class", "Phylum")
   res <- as.data.frame(res)
   res$ASV <- rownames(res)
   res %>%
@@ -106,8 +105,11 @@ label_taxa <- function(res) {
 }
 
 # Volcano plot
-plot_volcano <- function(res, max_overlaps = 50) {
-
+# label_size: size of the taxon labels (ggplot2 text size in mm; smaller = smaller labels)
+# max_overlaps: labels that would overlap too many others are dropped; lower this
+#               to show fewer labels in crowded plots
+plot_volcano <- function(res, max_overlaps = 50, label_size = 2) {
+  
   res_df <- label_taxa(res) %>%
     filter(!is.na(padj)) %>%
     mutate(sig = case_when(
@@ -115,17 +117,22 @@ plot_volcano <- function(res, max_overlaps = 50) {
       padj < padj_cutoff & log2FoldChange < -lfc_cutoff ~ "Depleted in F",
       TRUE ~ "NS"
     ))
-
+  
   ggplot(res_df, aes(x = log2FoldChange, y = -log10(padj), color = sig)) +
     geom_point(alpha = 0.6, size = 2) +
     geom_vline(xintercept = c(-lfc_cutoff, lfc_cutoff), linetype = "dashed") +
     geom_hline(yintercept = -log10(padj_cutoff), linetype = "dashed") +
     geom_text_repel(data = subset(res_df, sig != "NS" & !is.na(TaxonLabel)),
                     aes(label = TaxonLabel),
-                    size = 3, max.overlaps = max_overlaps) +
-    scale_color_manual(values = c("Enriched in F" = "darkgreen",
-                                  "Depleted in F" = "red",
-                                  "NS"            = "grey70")) +
+                    size = label_size, max.overlaps = max_overlaps,
+                    box.padding = 0.2, segment.size = 0.25) +
+    # Fixed limits keep all three legend entries in every plot, so the shared
+    # legend in Figure2.R is merged into one
+    scale_color_manual(values = c("Depleted in F" = "red",
+                                  "Enriched in F" = "darkgreen",
+                                  "NS"            = "grey70"),
+                       limits = c("Depleted in F", "Enriched in F", "NS"),
+                       drop = FALSE) +
     labs(x = "log2 FoldChange", y = "-log10(adjusted p-value)", color = NULL) +
     theme_classic() +
     theme(legend.position = "right")
