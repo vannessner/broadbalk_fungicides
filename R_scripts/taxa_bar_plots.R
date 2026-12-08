@@ -120,4 +120,3 @@ fun_taxa_plot <- make_taxa_plot(
 print(fun_taxa_plot)
 ggsave(out_path("fungal_taxa_plot.svg"), plot = fun_taxa_plot,
        width = 7, height = 10)
-
