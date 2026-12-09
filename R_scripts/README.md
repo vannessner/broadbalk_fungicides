@@ -22,6 +22,7 @@ Run the scripts in this order. Each depends on objects or files created by the o
 | `alpha_diversity.R` | Calculates alpha diversity from the filtered, un-normalised objects and plots the results | `figure_alpha_bac`, `figure_alpha_fun` |
 | `taxa_barplots.R` | Relative abundance bar plots of the most abundant phyla | `bac_taxa_plot`, `fun_taxa_plot` (Figure 2A, B) |
 | `deseq2_differential_abundance.R` | DESeq2 comparison of fungicide vs no fungicide in rhizosphere and bulk soil, with volcano plots | Result tables (`.csv`), volcano plots (Figure 2C-F) |
+| `clamtest.R` | CLAM test: classifies ASVs as specialists for fungicide or no fungicide, generalists or too rare, in rhizosphere and bulk soil | `CLAMtest_combined.svg` |
 | `Figure1.R` | Combines the beta and alpha diversity plots into Figure 1 | `beta_alpha_div_combined.svg`, `legendp1.svg`, `legendp2.svg` |
 | `Figure2.R` | Combines the bar plots and volcano plots into Figure 2 | `Figure2.svg` |
 
@@ -55,7 +56,7 @@ fun <- readRDS("broadbalk_its2.rds")
 ## Requirements
 
 - R version [x.x.x]
-- R packages: `phyloseq`, `DESeq2`, `vegan`, `rncl`, `ggplot2`, `ggpubr`, `ggrepel`, `dplyr`, `scico`, `patchwork`, `cowplot`, `svglite`
+- R packages: `phyloseq`, `DESeq2`, `vegan`, `rncl`, `ggplot2`, `purrr`, `ggpubr`, `ggrepel`, `dplyr`, `scico`, `patchwork`, `cowplot`, `svglite`
 
 ## Input data
 
@@ -71,6 +72,7 @@ The input files are stored in the `data/` folder of this repository:
 source("R_scripts/beta_diversity.R")
 source("R_scripts/alpha_diversity.R")
 source("R_scripts/Figure1.R")
+source("R_scripts/clamtest.R")
 source("R_scripts/taxa_barplots.R")
 source("R_scripts/deseq2_differential_abundance.R")
 source("R_scripts/Figure2.R")
@@ -89,8 +91,8 @@ Raw sequence data are available at [repository / accession number].
 
 ## Citation
 
-[Kavamura, V.N. et al. 2026. Title. Journal. DOI]
+[Kavamura et al., 2026. Title. Journal. DOI]
 
 ## Contact
 
-Vanessa Nessner Kavamura, [vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk]
+Vanessa Nessner Kavamura, vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk
