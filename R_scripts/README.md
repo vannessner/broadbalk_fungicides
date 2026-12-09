@@ -1,6 +1,6 @@
 # Broadbalk soil microbiome: diversity analyses
 
-R code used in the study *[paper title]* ([citation / DOI]). It analyses 16S rRNA (bacteria) and ITS (fungi) amplicon data from the Broadbalk experiment, comparing rhizosphere and bulk soil with and without fungicide.
+R code used in the study *Fungicide use has non-target effects on soil microbial communities and networks in the Broadbalk long-term winter wheat experiment* (Kavamura et al., 2026, *Applied Soil Ecology*). It analyses 16S rRNA (bacteria) and ITS (fungi) amplicon data from the Broadbalk experiment, comparing rhizosphere and bulk soil with and without fungicide.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Run the scripts in this order. Each depends on objects or files created by the o
 | `alpha_diversity.R` | Calculates alpha diversity from the filtered, un-normalised objects and plots the results | `figure_alpha_bac`, `figure_alpha_fun` |
 | `taxa_barplots.R` | Relative abundance bar plots of the most abundant phyla | `bac_taxa_plot`, `fun_taxa_plot` (Figure 2A, B) |
 | `deseq2_differential_abundance.R` | DESeq2 comparison of fungicide vs no fungicide in rhizosphere and bulk soil, with volcano plots | Result tables (`.csv`), volcano plots (Figure 2C-F) |
-| `clamtest.R` | CLAM test: classifies ASVs as specialists for fungicide or no fungicide, generalists or too rare, in rhizosphere and bulk soil | `CLAMtest_combined.svg` |
+| `clamtest.R` | CLAM test: classifies ASVs as specialists for fungicide or no fungicide, generalists or too rare, in rhizosphere and bulk soil | `CLAMtest_combined.svg` (Figure 4) |
 | `Figure1.R` | Combines the beta and alpha diversity plots into Figure 1 | `beta_alpha_div_combined.svg`, `legendp1.svg`, `legendp2.svg` |
 | `Figure2.R` | Combines the bar plots and volcano plots into Figure 2 | `Figure2.svg` |
 
@@ -91,8 +91,8 @@ Raw sequence data are available at [repository / accession number].
 
 ## Citation
 
-[Kavamura et al., 2026. Title. Journal. DOI]
+Kavamura et al. (2026). Fungicide use has non-target effects on soil microbial communities and networks in the Broadbalk long-term winter wheat experiment. *Applied Soil Ecology*.
 
 ## Contact
 
-Vanessa Nessner Kavamura, vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk
+Vanessa Nessner Kavamura, [vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk](mailto:vanessa.nessner-kavamura-noguchi@rothamsted.ac.uk)
