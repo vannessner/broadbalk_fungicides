@@ -73,26 +73,26 @@ subset_study_samples <- function(ps) {
 
 # Run clamtest (F vs noF) within one niche ("rhizosphere" or "bulk_soil")
 run_clamtest <- function(ps, niche_value, min_samples) {
-
+  
   # Subset samples, then apply the prevalence filter within this subset
   ps_sub <- subset_study_samples(ps)
   ps_sub <- prune_samples(sample_data(ps_sub)$niche %in% niche_value, ps_sub)
   ps_sub <- filter_taxa(ps_sub, function(x) sum(x > 0) >= min_samples, TRUE)
-
+  
   # Abundance matrix with samples as rows; remove ASVs with zero counts
   mat <- as(otu_table(ps_sub), "matrix")
   if (taxa_are_rows(ps_sub)) mat <- t(mat)
   mat <- mat[, colSums(mat) > 0, drop = FALSE]
-
+  
   # Group of each sample, in the same order as the matrix rows
   meta   <- data.frame(sample_data(ps_sub))[rownames(mat), , drop = FALSE]
   groups <- factor(as.character(meta$fungicide), levels = c("F", "noF"))
   stopifnot(!anyNA(groups), length(groups) == nrow(mat))
-
+  
   message(niche_value, ": ", nrow(mat), " samples (",
           paste(levels(groups), table(groups), sep = " = ", collapse = ", "),
           "), ", ncol(mat), " ASVs")
-
+  
   clamtest(mat, groups = groups, alpha = clam_alpha)
 }
 
@@ -112,7 +112,7 @@ threshold_data <- function(clam_result, source) {
   xmin <- minv[[2]][1, 1]
   ymin <- minv[[1]][1, 2]
   curve <- approx(c(xmin, 1), c(1, ymin))
-
+  
   list(
     vertical   = data.frame(x = rep(xmin + 1, 2), y = c(1, 1e6), Source = source),
     horizontal = data.frame(x = c(1, 1e6), y = rep(ymin + 1, 2), Source = source),
@@ -124,39 +124,40 @@ threshold_data <- function(clam_result, source) {
 
 # CLAM plot with one panel for the rhizosphere and one for bulk soil
 make_clam_plot <- function(clam_rz, clam_bs) {
-
+  
   results <- list("Rhizosphere" = clam_rz, "Bulk Soil" = clam_bs)
-
+  
   # Points
   points <- imap_dfr(results, ~ clam_to_df(.x, .y)) %>%
     mutate(Class  = factor(Class,  levels = class_levels),
            Source = factor(Source, levels = source_levels))
-
+  
   # Threshold lines
   thresholds <- imap(results, ~ threshold_data(.x, .y))
   get_lines <- function(name) {
     map_dfr(thresholds, ~ .x[[name]]) %>%
       mutate(Source = factor(Source, levels = source_levels))
   }
-
+  
   # Percentage of ASVs in each class, with label positions
   percentages <- points %>%
-    count(Source, Class, name = "Count") %>%
-    group_by(Source) %>%
-    mutate(Percentage = round(Count / sum(Count) * 100, 1)) %>%
-    ungroup() %>%
-    left_join(label_positions, by = "Class") %>%
-    mutate(angle = if_else(Class == "Generalist", 30, 0))
-
+    dplyr::group_by(Source, Class) %>%
+    dplyr::summarise(Count = dplyr::n(), .groups = "drop") %>%
+    dplyr::group_by(Source) %>%
+    dplyr::mutate(Percentage = round(Count / sum(Count) * 100, 1)) %>%
+    dplyr::ungroup() %>%
+    dplyr::left_join(label_positions, by = "Class") %>%
+    dplyr::mutate(angle = dplyr::if_else(Class == "Generalist", 30, 0))
+  
   axis_breaks <- c(1, 10, 100, 1000, 10000)
   axis_labels <- c("1", "10", "100", "1K", "10K")
-
+  
   ggplot(points, aes(x = Group2, y = Group1)) +
     geom_point(aes(color = Class), shape = 16, alpha = 0.8, size = 2) +
     scale_color_manual(values = group_colors, drop = FALSE) +
     scale_x_log10(breaks = axis_breaks, labels = axis_labels) +
     scale_y_log10(breaks = axis_breaks, labels = axis_labels) +
-
+    
     # Threshold and classification lines
     geom_line(data = get_lines("vertical"),   aes(x = x, y = y),
               linetype = "dashed", color = "lightgray", inherit.aes = FALSE) +
@@ -168,17 +169,17 @@ make_clam_plot <- function(clam_rz, clam_bs) {
               linetype = "dashed", color = "black", inherit.aes = FALSE) +
     geom_line(data = get_lines("group2"),     aes(x = x, y = y),
               linetype = "dotted", color = "blue", inherit.aes = FALSE) +
-
+    
     facet_wrap(~ Source, ncol = 2, drop = FALSE) +
     labs(x = "noF abundance (+1)", y = "F abundance (+1)") +
-
+    
     # Class names and percentages
     geom_text(data = percentages,
               aes(x = label_x, y = label_y, angle = angle,
                   label = paste0(Class, " (", Percentage, "%)")),
               inherit.aes = FALSE, color = "black",
               fontface = "bold", size = 3.5) +
-
+    
     theme_minimal(base_size = 12) +
     theme(legend.position  = "none",
           panel.grid.major = element_blank(),
@@ -212,4 +213,4 @@ figure_clamtest <- (clam_plot_bac / clam_plot_fun) +
   plot_annotation(tag_levels = "A")
 
 ggsave(out_path("CLAMtest_combined.svg"), plot = figure_clamtest,
-       width = 12, height = 10)
+       width = 10, height = 10)
