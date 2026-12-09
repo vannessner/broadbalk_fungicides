@@ -1,6 +1,8 @@
 ###############################################################################
 # CLAM test (classification of generalists and specialists) - Broadbalk
 #
+# Figure 4 of the paper (panel A: bacteria, panel B: fungi).
+#
 # Classifies ASVs as specialists for fungicide (F), specialists for no
 # fungicide (noF), generalists or too rare, separately for the rhizosphere and
 # for bulk soil, for bacteria (16S) and fungi (ITS).
@@ -11,7 +13,7 @@
 #   broadbalk_its2.rds    Filtered fungi (ITS) phyloseq object, raw counts
 #
 # Outputs (in `output_dir`):
-#   CLAMtest_combined.svg   Panel A: bacteria. Panel B: fungi.
+#   CLAMtest_combined.svg   Figure 4. Panel A: bacteria. Panel B: fungi.
 #
 # Notes:
 #   - Prevalence filtering is applied within each subset of samples (not before
@@ -204,7 +206,7 @@ clam_plot_fun <- make_clam_plot(clam_fun_rz, clam_fun_bs)
 print(clam_plot_fun)
 
 
-# ---- Combined figure ---------------------------------------------------------
+# ---- Combined figure (Figure 4) ----------------------------------------------
 figure_clamtest <- (clam_plot_bac / clam_plot_fun) +
   plot_layout(heights = c(1, 1)) +
   plot_annotation(tag_levels = "A")
